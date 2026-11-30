@@ -1,33 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>た〜と | 会社別目次</title>
     <link rel="apple-touch-icon" href="/reference/logo.png">
-  <link rel="shortcut icon" href="/reference/logo.png">
-  <link rel="stylesheet" href="/reference/railway/index.css">
-  <link rel="stylesheet" href="/reference/sitebutton.css">
+    <link rel="shortcut icon" href="/reference/logo.png">
+    <link rel="stylesheet" href="/reference/railway/index2.css">
+    <link rel="stylesheet" href="/reference/index2.css">
+    <link rel="stylesheet" href="/reference/sitecolor.css">
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ページ読み込み時に各カードのリンク（URL）を自動生成する
+            const cards = document.querySelectorAll('.item-card');
+            cards.forEach(card => {
+                const id = card.getAttribute('data-id');
+                const link = card.querySelector('.railway-link');
+                if (id && link) {
+                    link.href = `https://ku-tetsu.net/${id}.html`;
+                }
+            });
+        });
+
+        // ソート用関数
+        function sortCards(selectElement, containerId) {
+            const value = selectElement.value;
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const cards = Array.from(container.getElementsByClassName('item-card'));
+
+            cards.sort((a, b) => {
+                if (value === 'id-asc') {
+                    // 作品番号（ID）：低い順・辞書順（昇順）※文字列や英数字混在にも対応
+                    const idA = a.getAttribute('data-id') || '';
+                    const idB = b.getAttribute('data-id') || '';
+                    return idA.localeCompare(idB, 'ja', { numeric: true });
+                } else if (value === 'score-desc') {
+                    // スコア：高い順（降順）
+                    const scoreA = parseFloat(a.getAttribute('data-score')) || 0;
+                    const scoreB = parseFloat(b.getAttribute('data-score')) || 0;
+                    return scoreB - scoreA;
+                }
+                return 0;
+            });
+
+            // 並び替えた順にDOMを再配置
+            cards.forEach(card => container.appendChild(card));
+        }
+
+        // ページ読み込み時に初期ソートを自動実行する
+        document.addEventListener('DOMContentLoaded', () => {
+            const selectElement = document.getElementById('sort-select-ishikawa');
+            if (selectElement) {
+                // セレクトボックスの初期値（id-ascなど）に合わせて並び替えを実行
+                sortCards(selectElement, 'container-ishikawa');
+            }
+        });
+    </script>
 </head>
-<p><a href="#" onclick="window.history.back(); return false;">前のページに戻る</a></p>
-<details><summry>会社別目次</summry>
-<p><a class="rB" href="#1_Takaotozandentetsu">高尾登山電鉄</a></p>
-<p><a class="rB" href="#1_Tateyamakurobekanko">立山黒部貫光</a></p>
-<p><a class="rB" href="#1_Tamatoshimonorail">多摩都市モノレール</a></p>
-<p><a class="rB" href="#1_Tarumitetsudo">樽見鉄道</a></p>
-<p><a class="rB" href="#1_Tangokairikukotsu">丹後海陸交通</a></p>
-<p><a class="rB" href="#1_Dainichi">大日</a></p>
-<p><a class="rB" href="#1_Choshidenkitetsudo">銚子電気鉄道</a></p>
-<p><a class="rB" href="#1_Tsugarutetsudo">津軽鉄道</a></p>
-<p><a class="rB" href="#1_Tenryuhamanakotetsudo">天竜浜名湖鉄道</a></p>
-<p><a class="rB" href="#1_Tokyudentetsu">東急電鉄</a></p>
-<p><a class="rB" href="#1_Tokyochikatetsu">東京地下鉄(東京メトロ)</a></p>
-<p><a class="rB" href="#1_Tokyotokotsukyoku">東京都交通局</a></p>
-<p><a class="rB" href="#1_Tokyomonorail">東京モノレール</a></p>
-<p><a class="rB" href="#1_Tokyorinkaikosokutetsudo">東京臨海高速鉄道</a></p>
-<p><a class="rB" href="#1_Tokyorinkaishinkotsu">東京臨海新交通(ゆりかもめ)</a></p>
-<p><a class="rB" href="#1_Tobutetsudo">東武鉄道</a></p>
-<p><a class="rB" href="#1_Toyokosokutetsudo">東葉高速鉄道</a></p>
-<p><a class="rB" href="#1_Tosadenkotsu">とさでん交通</a></p>
-<p><a class="rB" href="#1_Toyamachihotetsudo">富山地方鉄道</a></p>
-<p><a class="rB" href="#1_Toyohashidtetsudo">豊橋鉄道</a></p>
-<p><a class="rB" href="#1_Donanisaribitetsudo">道南いさりび鉄道</a></p>
-</details>
+<body>
+    <p><a href="https://shimousaminato.github.io/reference/index.html" class="rB">前のページに戻る</a></p>
+
+    <details>
+        <summary>会社別目次</summary>
+        <a class="rB" href="#1_Takaotozandentetsu">高尾登山電鉄</a>
+        <a class="rB" href="#1_Tateyamakurobekanko">立山黒部貫光</a>
+        <a class="rB" href="#1_Tamatoshimonorail">多摩都市モノレール</a>
+        <a class="rB" href="#1_Tarumitetsudo">樽見鉄道</a>
+        <a class="rB" href="#1_Tangokairikukotsu">丹後海陸交通</a>
+        <a class="rB" href="#1_Dainichi">大日</a>
+        <a class="rB" href="#1_Choshidenkitetsudo">銚子電気鉄道</a>
+        <a class="rB" href="#1_Tsugarutetsudo">津軽鉄道</a>
+        <a class="rB" href="#1_Tenryuhamanakotetsudo">天竜浜名湖鉄道</a>
+        <a class="rB" href="#1_Tokyudentetsu">東急電鉄</a>
+        <a class="rB" href="#1_Tokyochikatetsu">東京地下鉄(東京メトロ)</a>
+        <a class="rB" href="#1_Tokyotokotsukyoku">東京都交通局</a>
+        <a class="rB" href="#1_Tokyomonorail">東京モノレール</a>
+        <a class="rB" href="#1_Tokyorinkaikosokutetsudo">東京臨海高速鉄道</a>
+        <a class="rB" href="#1_Tokyorinkaishinkotsu">東京臨海新交通(ゆりかもめ)</a>
+        <a class="rB" href="#1_Tobutetsudo">東武鉄道</a>
+        <a class="rB" href="#1_Toyokosokutetsudo">東葉高速鉄道</a>
+        <a class="rB" href="#1_Tosadenkotsu">とさでん交通</a>
+        <a class="rB" href="#1_Toyamachihotetsudo">富山地方鉄道</a>
+        <a class="rB" href="#1_Toyohashidtetsudo">豊橋鉄道</a>
+        <a class="rB" href="#1_Donanisaribitetsudo">道南いさりび鉄道</a>
+    </details>
 <a id="1_Takaotozandentetsu"></a>
 <h2>高尾登山電鉄</h2>
 <h3>エコーリフト</h3>
