@@ -1467,13 +1467,56 @@ document.addEventListener('DOMContentLoaded', () => {
 </details>
   </div>
 </section>
+<section>
 <a id="1_Atamiropeway"></a>
 <h2>アタミロープウェイ</h2>
 <h3>アタミロープウェイ</h3>
-<ol>
-<li><a class="rB" href="https://ku-tetsu.net/114418.html">アタミロープウェイ(軽井沢発御殿場行き)</a></li>
-<li><a class="rB" href="https://ku-tetsu.net/379592.html">アタミロープウェイ(doraemonzuki)</a></li>
-</ol>
+      <div class="sort-controls">
+    <label for="sort-select-akechi">並び替え：</label>
+    <select id="sort-select-akechi" class="sort-select" onchange="sortCards(this, 'container-akechi')">
+      <option value="id-asc">作品番号：低い順（古い順）</option>
+      <option value="score-desc">スコア：高い順</option>
+    </select>
+  </div>
+  <div class="card-grid" id="container-akechi">
+    <details class="item-card" data-id="114418" data-score="4">
+<summary>
+<div class="card-header-info">
+<span class="card-id-label">ID: 114418</span>
+<span class="card-score-badge">スコア: <span class="score">4</span></span>
+</div>
+<a class="rB railway-link" href="#">軽井沢発御殿場行</a>
+</summary>
+<div class="card-detail">
+<p>補足事項:</p>
+</div>
+</details>
+<details class="item-card" data-id="287411" data-score="4">
+<summary>
+<div class="card-header-info">
+<span class="card-id-label">ID: 287411</span>
+<span class="card-score-badge">スコア: <span class="score">4</span></span>
+</div>
+<a class="rB railway-link" href="#">作成者</a>
+</summary>
+<div class="card-detail">
+<p>補足事項:</p>
+</div>
+</details>
+<details class="item-card" data-id="379592" data-score="4">
+<summary>
+<div class="card-header-info">
+<span class="card-id-label">ID: 379592</span>
+<span class="card-score-badge">スコア: <span class="score">4</span></span>
+</div>
+<a class="rB railway-link" href="#">作成者</a>
+</summary>
+<div class="card-detail">
+<p>補足事項:</p>
+</div>
+</details>
+  </div>
+</section>
 <a id="1_Abukumakyuko"></a>
 <h2>阿武隈急行</h2>
 <h3>阿武隈急行線</h3>
